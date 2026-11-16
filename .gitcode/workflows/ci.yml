@@ -1,0 +1,75 @@
+# GitCode 流水线：推送与合并请求时跑 lint + 测试。
+# 语法与 GitHub Actions 接近，但运行环境标签用平台的（见 docs.gitcode.com 的流水线文档），
+# 检出动作是 checkout-action。这里不依赖 setup-python——镜像里有几个解释器就跑几个，
+# 日志逐行打印版本，免得"矩阵"变成一句空话。
+name: ci
+
+# 键名加引号是有原因的：YAML 1.1 会把裸写的 on 解析成布尔真，平台换个解析器就可能
+# 读不到触发器。GitHub Actions 与 GitCode 都接受 "on" 这种写法。
+"on":
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  test:
+    runs-on: euleros-2.10.1
+    steps:
+      - name: 检出代码
+        uses: checkout-action@0.0.1
+
+      - name: 环境自述
+        run: |
+          set -eu
+          if [ -d repo_workspace ]; then cd repo_workspace; fi
+          pwd
+          uname -a
+          for py in python3.10 python3.11 python3.12 python3; do
+            if command -v "$py" >/dev/null 2>&1; then echo "$py -> $("$py" -V 2>&1)"; fi
+          done
+
+      - name: lint 与测试（每个可用的 Python 各跑一遍）
+        run: |
+          set -eu
+          if [ -d repo_workspace ]; then cd repo_workspace; fi
+          ran=0
+          seen=""
+          for py in python3.10 python3.11 python3.12 python3; do
+            if ! command -v "$py" >/dev/null 2>&1; then continue; fi
+            ver=$("$py" -c 'import sys; print("%d.%d" % sys.version_info[:2])')
+            case " $seen " in
+              *" $ver "*) echo "跳过 $py：$ver 已经跑过"; continue ;;
+            esac
+            seen="$seen $ver"
+            echo "=== $py ($ver)"
+            "$py" -m pip install -q -e ".[dev]" \
+              || "$py" -m pip install -q --break-system-packages -e ".[dev]"
+            "$py" -m ruff check src tests
+            "$py" -m pytest -q
+            ran=$((ran + 1))
+          done
+          if [ "$ran" -eq 0 ]; then
+            echo "镜像里没有可用的 python3——流水线不成立" >&2
+            exit 1
+          fi
+          echo "已用 $ran 个 Python 版本跑完 lint 与测试"
+
+      - name: 数据完整性（四书原文与上游逐字节一致）
+        run: |
+          set -eu
+          if [ -d repo_workspace ]; then cd repo_workspace; fi
+          python3 - <<'PY'
+          import hashlib
+          from pathlib import Path
+          UP = {'lunyu': '5b45b298f4e42917b94a2687399fa8307b044ffc',
+                'mengzi': '8a19e260abadf2c8a0ce274c22c9a2b59c136749',
+                'daxue': '14cbc1ef8fbab503703b3f6d6edf019abb8b1ff0',
+                'zhongyong': '9ef84a1c656f313308cefcbc14dea15d694996e4'}
+          for slug, sha in UP.items():
+              data = Path('data/books', slug, 'raw.json').read_bytes()
+              got = hashlib.sha1(b'blob %d\0' % len(data) + data).hexdigest()
+              print(slug, len(data), got)
+              assert got == sha, f'{slug} 与上游不一致：{got} != {sha}'
+          print('四书原文与上游逐字节一致')
+          PY

@@ -26,6 +26,12 @@ dependencies = [
     "pypinyin>=0.50",
 ]
 
+[project.urls]
+Homepage = "https://gitcode.com/LLLAAAAA/shijing"
+Repository = "https://gitcode.com/LLLAAAAA/shijing"
+Issues = "https://gitcode.com/LLLAAAAA/shijing/issues"
+Changelog = "https://gitcode.com/LLLAAAAA/shijing/blob/main/CHANGELOG.md"
+
 [project.optional-dependencies]
 dev = [
     "pytest>=8",

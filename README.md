@@ -326,8 +326,10 @@ pytest -q            # 98 项：数据规模、篇数、韵脚表对齐、典籍
 ruff check src tests
 ```
 
-CI 配置（`.github/workflows/ci.yml`）留在仓库里：Python 3.10 / 3.11 / 3.12 上各跑一遍
-lint 与测试。托管执行需要平台提供 runner，在接上之前，每次提交前在本地跑同一套命令。
+CI 配在 [`.gitcode/workflows/ci.yml`](.gitcode/workflows/ci.yml)（GitCode 流水线，语法与
+GitHub Actions 接近）：推送或提合并请求时，对镜像里**每个可用的 Python 解释器**各跑一遍
+`ruff check` 与 `pytest`，再核一遍四书原文与上游的逐字节一致性。执行记录在仓库的
+「流水线」页签——平台尚未对某仓库开启流水线时看不到记录，那就以本地命令为准。
 
 ## 许可
 
