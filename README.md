@@ -187,6 +187,11 @@ $ shijing name 之恒 --no-context
 ![字云](docs/img/ziyun.png)
 ![词云](docs/img/ciyun.png)
 
+图源就在 [`docs/img/`](docs/img/)，`shijing cloud --kind char` / `--kind word` 可自己重出。
+注意：GitCode 对**匿名访问**的仓库内二进制图片会返回"暂不能预览"的占位图——实测连一张
+573 字节的纯色 PNG 也如此，与文件大小无关；文件本身是完好的（`ziyun.png` 395 KB），
+点开 `docs/img/` 下的文件页或克隆到本地就能看到原图。
+
 ---
 
 ## 诚实的边界
