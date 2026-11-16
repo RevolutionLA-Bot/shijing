@@ -1,0 +1,72 @@
+name: 报告问题
+description: 命令报错、数字对不上、数据有错字或归组错位——请按这个模板填
+title: "[问题]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        这个仓库的可信度建立在"每个数字都能复现"上，所以请尽量贴出**原命令与原始输出**，
+        而不是转述。数据类问题（错字、脱字、篇章挂错分组）请注明篇名与第几章。
+
+  - type: input
+    id: version
+    attributes:
+      label: 版本
+      description: 运行 `shijing --version` 得到的输出
+      placeholder: shijing 0.5.1
+    validations:
+      required: true
+
+  - type: input
+    id: env
+    attributes:
+      label: 运行环境
+      description: Python 版本与操作系统
+      placeholder: Python 3.12.4 / Windows 10
+    validations:
+      required: true
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 问题类型
+      options:
+        - 数字/统计口径不对
+        - 数据本身（错字、脱字、篇章归组、繁简归一）
+        - 命令行为异常或报错
+        - 文档与说明有误
+        - 其它（请在正文说明）
+    validations:
+      required: true
+
+  - type: textarea
+    id: command
+    attributes:
+      label: 复现命令
+      description: 能最小复现的那一条命令
+      render: shell
+      placeholder: shijing --book 论语 report
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际输出
+      description: 直接粘贴，不要截断关键数字
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 你期望看到什么，为什么
+      description: 如果是数字不对，请说明你用的对照来源（权威本、另一条命令、手算）
+    validations:
+      required: true
+
+  - type: textarea
+    id: where
+    attributes:
+      label: 涉及的篇目（数据类问题必填）
+      description: 篇名 + 第几章，例如：国风·召南·野有死麕 第2章
