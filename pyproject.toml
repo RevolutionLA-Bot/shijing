@@ -19,10 +19,11 @@ classifiers = [
     "Natural Language :: Chinese (Simplified)",
     "Natural Language :: Chinese (Traditional)",
 ]
+# 核心依赖只保留 11 条命令里 10 条真正需要的两个包。
+# wordcloud / matplotlib 只服务 `cloud`（字云词云出图）这一条命令，
+# 却让所有人为了它扛几十 MB 的依赖树 —— 已下沉到可选组 [cloud]。
 dependencies = [
     "jieba>=0.42",
-    "wordcloud>=1.9",
-    "matplotlib>=3.7",
     "pypinyin>=0.50",
 ]
 
@@ -33,6 +34,11 @@ Issues = "https://gitcode.com/LLLAAAAA/shijing/issues"
 Changelog = "https://gitcode.com/LLLAAAAA/shijing/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
+# pip install shijing[cloud]  即可获得字云 / 词云出图能力
+cloud = [
+    "wordcloud>=1.9",
+    "matplotlib>=3.7",
+]
 dev = [
     "pytest>=8",
     "ruff>=0.5",

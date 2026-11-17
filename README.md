@@ -9,7 +9,7 @@
 以及跨典籍的候选名出处核验。
 
 ```bash
-pip install -e ".[dev]"
+pip install -e ".[dev]"              # 开发用；只想用命令行的话 pip install -e .
 shijing report                       # 一次性输出全部指标（默认只看诗经）
 shijing --book 论语 chars --top 10    # 换一本典籍，字频/词频/检索/出图同样能跑
 shijing refrain --what shared --top 10   # 跨篇套语
@@ -73,7 +73,7 @@ shijing name 之恒                           # 候选名核验：默认跨诗�
 | `chars` / `words` | 字频 / 词频（jieba 分词，可 `--keep-stopwords`） |
 | `refrain` | `parallel` 章际平行度、`redup` 叠字、`shared` 跨篇套语 |
 | `rhyme` | 韵脚：`--system ancient`（默认，取 Baxter 标注）/`modern`；`--what summary`/`table`/`compare`/`verify`（与表内原文逐字对照） |
-| `cloud` | 字云 / 词云出图，`--font` 可指定字体 |
+| `cloud` | 字云 / 词云出图，`--font` 可指定字体。**需要可选依赖**：`pip install "shijing[cloud]"`（要 wordcloud + matplotlib，装不上时命令会直接告诉你缺哪个包） |
 | `search` / `show` | 全文检索（繁简互通）/ 打印原文 |
 | `name` | 候选名核验：连用出处 + 整篇语境 + 用字档位 + 普通话读音（**默认跨典籍**） |
 | `report` | 全部指标一次输出 |

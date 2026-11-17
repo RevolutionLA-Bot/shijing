@@ -51,10 +51,14 @@ def make_cloud(freq: dict[str, int], out: str | Path, *, font: str | None = None
                width: int = 1600, height: int = 900, max_words: int = 300,
                title: str = '') -> Path:
     """按词频出图并落盘。freq 必须是已繁简归一的汉字词条。"""
-    import matplotlib
-    matplotlib.use('Agg')
-    import matplotlib.pyplot as plt
-    from wordcloud import WordCloud
+    try:
+        import matplotlib
+        matplotlib.use('Agg')
+        import matplotlib.pyplot as plt
+        from wordcloud import WordCloud
+    except ImportError as e:
+        raise SystemExit(
+            f'出图需要可选依赖（缺 {e.name}）：pip install "shijing[cloud]"') from e
 
     wp = find_font(font)
     cloud = WordCloud(
