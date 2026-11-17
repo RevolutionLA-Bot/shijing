@@ -39,10 +39,16 @@ cloud = [
     "wordcloud>=1.9",
     "matplotlib>=3.7",
 ]
+# dev 组带上 cloud：tests/test_cli.py::test_出图落盘 会真的调用 cloud 命令，
+# 而 make_cloud 在缺包时 raise SystemExit —— 若 dev 不含 cloud，照 README 装完
+# `pip install -e ".[dev]"` 再跑 pytest，这一条不是 skip 而是 ERROR，
+# 等于 README 自己写的开发路径必红一条。
 dev = [
     "pytest>=8",
     "ruff>=0.5",
     "zhconv>=1.4",
+    "matplotlib>=3.7",
+    "wordcloud>=1.9",
 ]
 
 [project.scripts]
