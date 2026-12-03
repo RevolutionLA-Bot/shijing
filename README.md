@@ -1,6 +1,6 @@
 # 诗经 · 四书 · 语料与统计分析
 
-代码与版本在 [GitCode](https://gitcode.com/LLLAAAAA/shijing)：`git clone https://gitcode.com/LLLAAAAA/shijing.git`
+代码与版本同步维护于 [GitCode](https://gitcode.com/LLLAAAAA/shijing) 与 [GitHub](https://github.com/RevolutionLA-Bot/shijing)：`git clone https://gitcode.com/LLLAAAAA/shijing.git`
 
 对传世典籍做**结构化**与**可复现统计**的 Python 工具包。现有语料：《诗经》305 篇
 29,645 字与《四书》的**经文**（不含注疏）——《论语》20 篇 512 段、《孟子》
