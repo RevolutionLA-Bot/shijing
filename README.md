@@ -1,5 +1,7 @@
 # 诗经 · 四书 · 语料与统计分析
 
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![GitHub](https://img.shields.io/badge/GitHub-RevolutionLA--Bot%2Fshijing-181717?logo=github)](https://github.com/RevolutionLA-Bot/shijing) [![GitCode](https://img.shields.io/badge/GitCode-LLLAAAAA%2Fshijing-orange?logo=gitcode)](https://gitcode.com/LLLAAAAA/shijing)
+
 代码与版本同步维护于 [GitCode](https://gitcode.com/LLLAAAAA/shijing) 与 [GitHub](https://github.com/RevolutionLA-Bot/shijing)：`git clone https://gitcode.com/LLLAAAAA/shijing.git`
 
 对传世典籍做**结构化**与**可复现统计**的 Python 工具包。现有语料：《诗经》305 篇
@@ -325,6 +327,8 @@ $ shijing name 之恒 --no-context
 
 ## 开发与测试
 
+![字云](docs/img/ciyun.png)
+
 ```bash
 pip install -e ".[dev]"
 pytest -q            # 98 项：数据规模、篇数、韵脚表对齐、典籍分账、逐字校验与上游字节校验
@@ -335,6 +339,14 @@ CI 配在 [`.gitcode/workflows/ci.yml`](.gitcode/workflows/ci.yml)（GitCode 流
 GitHub Actions 接近）：推送或提合并请求时，对镜像里**每个可用的 Python 解释器**各跑一遍
 `ruff check` 与 `pytest`，再核一遍四书原文与上游的逐字节一致性。执行记录在仓库的
 「流水线」页签——平台尚未对某仓库开启流水线时看不到记录，那就以本地命令为准。
+
+## 找得到我 / Find me
+
+刘昂（RevolutionLA）—— 做本地优先的 AI 工具、开源硬件和昇腾部署。这个项目在 [GitHub](https://github.com/RevolutionLA-Bot/shijing) 与 [GitCode](https://gitcode.com/LLLAAAAA/shijing) 同步维护。
+
+[GitHub 主页](https://github.com/RevolutionLA-Bot) · [GitCode 主页](https://gitcode.com/LLLAAAAA) · [个人站](https://revolutionla-bot.github.io/) · 公众号《理工男的内心骄傲》
+
+有问题请开 Issue；想聊聊合作，欢迎邮件 [liuang0307@foxmail.com](mailto:liuang0307@foxmail.com)。
 
 ## 许可
 
